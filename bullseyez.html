@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TGB-001 — Aldric "Bull" Mercer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #c9a84c;
+    --gold-dim: #8a6f2e;
+    --gold-faint: #3a2e14;
+    --bg: #0d0c0a;
+    --bg-2: #131210;
+    --bg-3: #1a1815;
+    --border: rgba(201,168,76,0.18);
+    --border-mid: rgba(201,168,76,0.35);
+    --text: #d4c9b0;
+    --text-dim: #8a8070;
+    --text-faint: #4a4438;
+  }
+  html { background: var(--bg); color: var(--text); font-family: 'EB Garamond', Georgia, serif; font-size: 16px; line-height: 1.7; }
+  body { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  .crest {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    opacity: 0.1;
+    font-family: 'Cinzel', serif;
+    font-size: 80px;
+    color: var(--gold);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .classify-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    padding: 0.4rem 0;
+    margin-bottom: 2.5rem;
+  }
+  .classify-bar span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+  }
+  .classify-bar .file-no { color: var(--gold); }
+
+  .header { margin-bottom: 2.5rem; }
+  .header-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .header-name {
+    font-family: 'Cinzel', serif;
+    font-size: 44px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+  }
+  .header-alias { font-size: 15px; color: var(--text-dim); font-style: italic; }
+  .header-rule { border: none; border-top: 1px solid var(--border-mid); margin-top: 1.25rem; }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+  .meta-grid + .meta-grid { border-top: none; }
+  .meta-cell { padding: 0.7rem 1rem; border-right: 1px solid var(--border); }
+  .meta-cell:last-child { border-right: none; }
+  .meta-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 3px;
+  }
+  .meta-val { font-size: 13px; color: var(--text); }
+  .redact {
+    display: inline-block;
+    background: var(--text-dim);
+    color: transparent;
+    border-radius: 2px;
+    padding: 1px 6px;
+    user-select: none;
+    min-width: 90px;
+    font-size: 11px;
+  }
+
+  .section { border: 1px solid var(--border); border-top: none; padding: 1.25rem 1.5rem; }
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .phys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .phys-cell { padding: 0.55rem 0; border-bottom: 1px solid var(--border); }
+  .phys-cell:nth-child(odd) { padding-right: 1.5rem; border-right: 1px solid var(--border); }
+  .phys-cell:nth-child(even) { padding-left: 1.5rem; }
+  .phys-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .phys-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 2px;
+  }
+  .phys-val { font-size: 13px; color: var(--text); line-height: 1.5; }
+
+  .appearance-block { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .appearance-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+  }
+
+  .body-text { font-size: 15px; color: var(--text); line-height: 1.8; }
+  .body-text + .body-text { margin-top: 0.85rem; }
+  .rule { border: none; border-top: 1px solid var(--border); margin: 0.9rem 0; }
+
+  .callsign-entry { padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+  .callsign-entry:last-of-type { border-bottom: none; }
+  .callsign-num {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-dim);
+    margin-bottom: 3px;
+    letter-spacing: 0.1em;
+  }
+
+  .note { font-size: 13px; color: var(--text-dim); font-style: italic; margin-top: 0.75rem; line-height: 1.6; }
+
+  .footer {
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 0.85rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 2px;
+  }
+  .footer-val { font-size: 12px; color: var(--text-dim); }
+
+  .bottom-bar {
+    border-top: 1px solid var(--gold-dim);
+    border-bottom: 1px solid var(--gold-dim);
+    margin-top: 2.5rem;
+    padding: 0.4rem 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .bottom-bar span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .header-name { font-size: 28px; }
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    .meta-cell:nth-child(3) { border-top: 1px solid var(--border); grid-column: span 2; border-right: none; }
+    .phys-grid { grid-template-columns: 1fr; }
+    .phys-cell:nth-child(odd) { border-right: none; padding-right: 0; }
+    .phys-cell:nth-child(even) { padding-left: 0; }
+    .phys-cell:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .phys-cell:last-child { border-bottom: none; }
+    body { padding: 1.5rem 1rem 4rem; }
+    .classify-bar { flex-direction: column; gap: 4px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="crest">⚔</div>
+
+<div class="classify-bar">
+  <span>The Gilded Blade &mdash; Internal Record</span>
+  <span class="file-no">File No. TGB-001</span>
+  <span>Access: Senior Blade+</span>
+</div>
+
+<div class="header">
+  <div class="header-eyebrow">Personnel Dossier</div>
+  <div class="header-name">Aldric &ldquo;Bull&rdquo; Mercer</div>
+  <div class="header-alias">Known as Bullseyez &nbsp;&middot;&nbsp; Chancellor, Force &amp; Collections</div>
+  <hr class="header-rule">
+</div>
+
+<div class="meta-grid">
+  <div class="meta-cell">
+    <div class="meta-label">Race</div>
+    <div class="meta-val">Human</div>
+  </div>
+  <div class="meta-cell">
+    <div class="meta-label">Origin</div>
+    <div class="meta-val">Stormwind</div>
+  </div>
+  <div class="meta-cell">
+    <div class="meta-label">Affiliation</div>
+    <div class="meta-val">The Gilded Blade</div>
+  </div>
+</div>
+
+<div class="meta-grid">
+  <div class="meta-cell">
+    <div class="meta-label">Former Service</div>
+    <div class="meta-val">Special Operations</div>
+  </div>
+  <div class="meta-cell">
+    <div class="meta-label">Discharge Status</div>
+    <div class="meta-val"><span class="redact">█████████</span></div>
+  </div>
+  <div class="meta-cell">
+    <div class="meta-label">Current Rank</div>
+    <div class="meta-val">Chancellor</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-label">Physical Description</div>
+  <div class="phys-grid">
+    <div class="phys-cell">
+      <div class="phys-label">Apparent Age</div>
+      <div class="phys-val">Mid thirties</div>
+    </div>
+    <div class="phys-cell">
+      <div class="phys-label">Build</div>
+      <div class="phys-val">Broad, heavily muscled &mdash; the kind earned by use, not ceremony</div>
+    </div>
+    <div class="phys-cell">
+      <div class="phys-label">Head</div>
+      <div class="phys-val">Shaved clean by choice &mdash; kept that way</div>
+    </div>
+    <div class="phys-cell">
+      <div class="phys-label">Beard</div>
+      <div class="phys-val">Dark brown, full, going grey at the edges &mdash; worn long, never managed</div>
+    </div>
+    <div class="phys-cell">
+      <div class="phys-label">Eyes</div>
+      <div class="phys-val">Brown &mdash; holds eye contact longer than most people find comfortable</div>
+    </div>
+    <div class="phys-cell">
+      <div class="phys-label">Markings</div>
+      <div class="phys-val">Several visible scars across the chest, torso, and arms. No single origin. He stopped hiding the ledger.</div>
+    </div>
+  </div>
+
+  <div class="appearance-block">
+    <div class="appearance-tag">Field appearance</div>
+    <div class="body-text">Red flannel, hooded and masked &mdash; face fully covered below the eyes. Spiked crown headpiece. Utility belt, quiver at his back. In the field, most people never see his face. That is by design. He is identifiable by build and by the way he moves before anyone gets close enough to see anything else.</div>
+  </div>
+
+  <div class="appearance-block">
+    <div class="appearance-tag">Off duty</div>
+    <div class="body-text">The hood comes off. The shirt usually does too. Fur-collared cloak, bracers, dark armored pants &mdash; no attempt to look like anything other than what he is. The Direhorn is rarely far. Anyone who has seen both versions of him knows the unmasked one is not softer. It is just less bothered.</div>
+  </div>
+
+  <p class="note">He does not dress to signal authority. He does not need to.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Background</div>
+  <div class="body-text">Aldric Mercer was not born into this work. He was shaped into it by years of service in operations that did not officially exist, under commanders whose names appear nowhere in public record. His early career placed him inside SI:7-adjacent units during the chaos that followed the Azeroth-wide conflicts of the Fourth War era &mdash; close enough to the intelligence apparatus to understand how power moves through shadows, but never fully inside it.</div>
+  <hr class="rule">
+  <div class="body-text">He was not a strategist. He was the thing strategists point at a problem when every other option has already failed.</div>
+  <hr class="rule">
+  <div class="body-text">His departure from service is not documented in any file this organization has been able to obtain. What is known: he left. What is not known: why, under what terms, or at whose request. He has never offered an explanation. No one who serves under him has asked twice.</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Callsign &mdash; Origin</div>
+  <div class="body-text" style="margin-bottom:0.85rem;">Four stories circulate about how Aldric Mercer became &ldquo;Bull.&rdquo; None can be confirmed. All four are probably true.</div>
+
+  <div class="callsign-entry">
+    <div class="callsign-num">I</div>
+    <div class="body-text">He once held a position alone through an entire engagement that should have collapsed in minutes. He did not collapse. Neither did the position.</div>
+  </div>
+  <div class="callsign-entry">
+    <div class="callsign-num">II</div>
+    <div class="body-text">He tracked a single target across three territories over eleven days without losing the thread once &mdash; no magic, no contacts, just patience and reading the ground beneath his boots.</div>
+  </div>
+  <div class="callsign-entry">
+    <div class="callsign-num">III</div>
+    <div class="body-text">He took a blow during an extraction that put the man beside him in the ground and kept moving. Not because he did not feel it. Because stopping was not a choice he was willing to make.</div>
+  </div>
+  <div class="callsign-entry">
+    <div class="callsign-num">IV</div>
+    <div class="body-text">In a unit full of men who waited to be told where to go, Aldric Mercer was already moving toward the door.</div>
+  </div>
+
+  <p class="note">His animals know the name. His enemies learn it once. Neither group forgets it.</p>
+</div>
+
+<div class="section">
+  <div class="section-label">Post-Service (Pre-Blade)</div>
+  <div class="body-text">Following his departure from organized service, Mercer operated independently for several years &mdash; taking contracts that required precision, discretion, and the willingness to work in places where Alliance law was either absent or deliberately looking elsewhere. He did not advertise. He did not need to. Reputation traveled without him.</div>
+  <hr class="rule">
+  <div class="body-text">During this period he refined what he now calls his method: read the ground first, read the animal second, read the person last. He maintains that animals do not lie about what has passed through a space. People always do.</div>
+  <hr class="rule">
+  <div class="body-text">His bond with his beasts &mdash; the Direhorn foremost among them &mdash; is not sentiment. It is partnership. Earned on both sides. He does not speak of his animals with affection in company. He speaks of them the way a soldier speaks of a weapon that has never let him down: with quiet, specific respect.</div>
+</div>
+
+<div class="section">
+  <div class="section-label">Role within The Gilded Blade</div>
+  <div class="body-text">Mercer holds the Chancellor&rsquo;s seat, overseeing Force and Collections. He is not a figurehead. Every arm of enforcement answers to him. Every dispute that cannot be settled by rank alone ends up in front of him.</div>
+  <hr class="rule">
+  <div class="body-text">His working dynamic with the Spymaster is well understood within the organization: the Spymaster finds the door. Bull kicks it in. Neither operates without the other when it matters. Neither operates in the other&rsquo;s lane without cause.</div>
+  <hr class="rule">
+  <div class="body-text">He does not raise his voice. He does not need to. The people who have seen what happens when Aldric Mercer stops talking are the ones who make sure he never has to repeat himself.</div>
+  <p class="note">&mdash; Filed for internal reference. Not for prospect distribution. &mdash;</p>
+</div>
+
+<div class="footer">
+  <div>
+    <div class="footer-label">Compiled by</div>
+    <div class="footer-val">Office of the Spymaster</div>
+  </div>
+  <div style="text-align:right;">
+    <div class="footer-label">Classification</div>
+    <div class="footer-val">Senior Blade and above</div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <span>The Gilded Blade &mdash; Moon Guard (US)</span>
+  <span>TGB-001 &mdash; Restricted</span>
+</div>
+
+</body>
+</html>
